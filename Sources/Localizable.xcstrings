@@ -1,0 +1,296 @@
+{
+  "sourceLanguage": "en",
+  "version": "1.0",
+  "strings": {
+    "Accumulated mm": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summa mm"
+          }
+        }
+      }
+    },
+    "Accumulated precipitation, mm": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sademete summa mm"
+          }
+        }
+      }
+    },
+    "Could not draw the map": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaarti ei õnnestunud joonistada"
+          }
+        }
+      }
+    },
+    "Could not read the forecast page: %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prognoosilehte ei õnnestunud lugeda: %@"
+          }
+        }
+      }
+    },
+    "Data: Keskkonnaagentuur / ilmateenistus.ee": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andmed: Keskkonnaagentuur / ilmateenistus.ee"
+          }
+        }
+      }
+    },
+    "Forecast time": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prognoosi aeg"
+          }
+        }
+      }
+    },
+    "Forecast unavailable": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prognoos pole saadaval"
+          }
+        }
+      }
+    },
+    "HTTP %lld for %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "HTTP %1$lld – %2$@"
+          }
+        }
+      }
+    },
+    "Ilmateenistus – precipitation": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ilmateenistus – sademed"
+          }
+        }
+      }
+    },
+    "Intensity mm/h": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intensiivsus mm/h"
+          }
+        }
+      }
+    },
+    "Invalid image: %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vigane pilt: %@"
+          }
+        }
+      }
+    },
+    "Model run %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mudeli käivitus %@"
+          }
+        }
+      }
+    },
+    "Moves the slider to the current hour": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Viib liuguri praegusele tunnile"
+          }
+        }
+      }
+    },
+    "Network error: %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Võrguviga: %@"
+          }
+        }
+      }
+    },
+    "Next hour": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Järgmine tund"
+          }
+        }
+      }
+    },
+    "Now": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Praegu"
+          }
+        }
+      }
+    },
+    "Open ilmateenistus.ee": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ava ilmateenistus.ee"
+          }
+        }
+      }
+    },
+    "Open website": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ava veebileht"
+          }
+        }
+      }
+    },
+    "Pause": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paus"
+          }
+        }
+      }
+    },
+    "Play": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esita"
+          }
+        }
+      }
+    },
+    "Precipitation by type, mm/h (VIHM rain · LÖRTS sleet · LUMI snow)": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sademed eri faasides mm/h"
+          }
+        }
+      }
+    },
+    "Precipitation map of Estonia": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eesti sademete kaart"
+          }
+        }
+      }
+    },
+    "Previous hour": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eelmine tund"
+          }
+        }
+      }
+    },
+    "Refresh": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Värskenda"
+          }
+        }
+      }
+    },
+    "Retry": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proovi uuesti"
+          }
+        }
+      }
+    },
+    "Showing cached forecast": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Salvestatud prognoos"
+          }
+        }
+      }
+    },
+    "Showing forecast from %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prognoos seisuga %@"
+          }
+        }
+      }
+    },
+    "ilmateenistus.ee responded with HTTP %lld": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ilmateenistus.ee vastas HTTP-koodiga %lld"
+          }
+        }
+      }
+    },
+    "updated %@": {
+      "localizations": {
+        "et": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "uuendatud %@"
+          }
+        }
+      }
+    }
+  }
+}
