@@ -12,7 +12,7 @@ A small SwiftUI app that shows the precipitation forecast for Estonia from the E
 3. Base maps and sprite sheets are downloaded from `looduspildid.envir.ee` and cached on disk for 48 h.
 4. Frames are composited at the native 700×597 px size like the website: underlay, layers ordered by their `index` (z-order), country outline. The map is then scaled to fit the screen without distortion.
 5. Frames are rendered per sprite group (30 hours sharing the same sprites), so each ~50 MB decoded sprite is decoded once and released; all 90 composites are prewarmed in memory.
-6. A slider, previous/next buttons and play/pause step through the 90 forecast hours. Times are shown in Europe/Tallinn and UTC; the app opens at the current hour.
+6. A slider, previous/next buttons and play/pause step through the 90 forecast hours. Times are shown in the phone's time zone; the app opens at the current hour.
 7. The UI is localized (English, Estonian) via `Sources/Localizable.xcstrings`; iOS picks the language from the system or per-app language settings.
 8. On failure it falls back to the cached page, shows a notice with retry, and offers to open the original website.
 

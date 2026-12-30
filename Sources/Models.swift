@@ -64,7 +64,7 @@ struct ForecastConfig: Equatable, Sendable {
     }
 
     /// Hour indices that fall on local midnight, excluding the first hour.
-    func dayStartIndices(in timeZone: TimeZone = .tallinn) -> [Int] {
+    func dayStartIndices(in timeZone: TimeZone = .autoupdatingCurrent) -> [Int] {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
         return (1..<max(count, 1)).filter { calendar.component(.hour, from: date(for: $0)) == 0 }
@@ -165,8 +165,4 @@ struct Frame: Equatable, Sendable {
     let spriteURL: URL
     let offset: Int
     let frameSize: CGSize
-}
-
-extension TimeZone {
-    static let tallinn = TimeZone(identifier: "Europe/Tallinn")!
 }

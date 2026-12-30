@@ -102,16 +102,11 @@ struct ContentView: View {
     private var controls: some View {
         let config = model.config
         return VStack(spacing: 10) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(model.selectedDate.map(ForecastFormat.local) ?? "–")
-                    .font(.title3.weight(.semibold))
-                Spacer()
-                Text(model.selectedDate.map(ForecastFormat.utc) ?? "")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
-            }
-            .monospacedDigit()
-            .lineLimit(1)
+            Text(model.selectedDate.map(ForecastFormat.local) ?? "–")
+                .font(.title3.weight(.semibold))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .monospacedDigit()
+                .lineLimit(1)
 
             HStack {
                 ForEach(PrecipitationLayer.allCases) { layer in
@@ -183,7 +178,7 @@ struct ContentView: View {
     private var footer: some View {
         VStack(spacing: 2) {
             if let config = model.config {
-                let run = config.modelRunTime.map { String(localized: "Model run \(ForecastFormat.utc($0))") }
+                let run = config.modelRunTime.map { String(localized: "Model run \(ForecastFormat.time($0))") }
                 let updated = model.fetchedAt.map { String(localized: "updated \(ForecastFormat.time($0))") }
                 Text([run, updated].compactMap(\.self).joined(separator: " · "))
             }
@@ -287,18 +282,16 @@ private struct SafariView: UIViewControllerRepresentable {
 
 @MainActor
 enum ForecastFormat {
-    private static let localFormatter = formatter("EEE dd.MM HH:mm", timeZone: .tallinn)
-    private static let timeFormatter = formatter("dd.MM HH:mm", timeZone: .tallinn)
-    private static let utcFormatter = formatter("dd.MM HH:mm 'UTC'", timeZone: .gmt)
+    private static let localFormatter = formatter("EEE dd.MM HH:mm")
+    private static let timeFormatter = formatter("dd.MM HH:mm")
 
     static func local(_ date: Date) -> String { localFormatter.string(from: date) }
     static func time(_ date: Date) -> String { timeFormatter.string(from: date) }
-    static func utc(_ date: Date) -> String { utcFormatter.string(from: date) }
 
-    private static func formatter(_ format: String, timeZone: TimeZone) -> DateFormatter {
+    private static func formatter(_ format: String) -> DateFormatter {
         let formatter = DateFormatter()
         formatter.locale = .current
-        formatter.timeZone = timeZone
+        formatter.timeZone = .autoupdatingCurrent
         formatter.dateFormat = format
         return formatter
     }

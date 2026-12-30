@@ -31,7 +31,7 @@ struct ForecastConfigTimeTests {
     @Test func findsLocalMidnights() throws {
         let config = try ForecastPageParser.parse(html: try Fixture.html())
 
-        let midnights = config.dayStartIndices(in: .tallinn)
+        let midnights = config.dayStartIndices(in: TimeZone(identifier: "Europe/Tallinn")!)
 
         // Start is 29.12 01:00 UTC = 03:00 in Tallinn (UTC+2), so midnights are 21 hours apart from the start, then daily.
         #expect(midnights == [21, 45, 69])
