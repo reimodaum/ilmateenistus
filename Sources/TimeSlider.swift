@@ -1,20 +1,18 @@
 import SwiftUI
 
-/// Hour slider that snaps to a target hour (the current time) when dragged close to it,
-/// similar to windows docking onto screen edges.
+/// Hour slider that marks the current hour and gives a strong haptic tap when dragged onto it.
 struct TimeSlider: View {
     @Binding var hourIndex: Int
     let count: Int
-    let snapTarget: Int?
+    let currentHour: Int?
     let dayStarts: [Int]
     let accessibilityValue: String
     var onDragStarted: () -> Void = {}
 
     @State private var isDragging = false
-    @State private var isSnapped = false
+    @State private var isOnCurrentHour = false
 
     private static let thumbSize: CGFloat = 28
-    private static let snapDistance: CGFloat = 10
 
     var body: some View {
         GeometryReader { geometry in
@@ -36,18 +34,18 @@ struct TimeSlider: View {
                         .position(x: track.x(for: hour), y: midY)
                 }
 
-                if let snapTarget {
+                if let currentHour {
                     Capsule()
                         .fill(.orange)
                         .frame(width: 3, height: 18)
-                        .position(x: track.x(for: snapTarget), y: midY)
+                        .position(x: track.x(for: currentHour), y: midY)
                 }
 
                 Circle()
                     .fill(.white)
                     .shadow(color: .black.opacity(0.25), radius: 3, y: 1)
                     .overlay {
-                        if isSnapped {
+                        if isOnCurrentHour {
                             Circle().strokeBorder(.orange, lineWidth: 2)
                         }
                     }
@@ -64,25 +62,20 @@ struct TimeSlider: View {
                             isDragging = true
                             onDragStarted()
                         }
-                        let hour = Self.hour(
-                            forFraction: track.fraction(at: gesture.location.x),
-                            count: count,
-                            snapTarget: snapTarget,
-                            snapRadius: track.hours(forDistance: Self.snapDistance)
-                        )
-                        isSnapped = hour == snapTarget
+                        let hour = Self.hour(forFraction: track.fraction(at: gesture.location.x), count: count)
+                        isOnCurrentHour = hour == currentHour
                         if hour != hourIndex {
                             hourIndex = hour
                         }
                     }
                     .onEnded { _ in
                         isDragging = false
-                        isSnapped = false
+                        isOnCurrentHour = false
                     }
             )
         }
         .frame(height: Self.thumbSize)
-        .sensoryFeedback(.impact(weight: .medium), trigger: isSnapped) { _, snapped in snapped }
+        .sensoryFeedback(.impact(flexibility: .rigid, intensity: 1), trigger: isOnCurrentHour) { _, isOn in isOn }
         .accessibilityElement()
         .accessibilityLabel(Text("Forecast time"))
         .accessibilityValue(accessibilityValue)
@@ -95,15 +88,10 @@ struct TimeSlider: View {
         }
     }
 
-    /// Maps a position on the track (0...1) to an hour; positions within `snapRadius` hours of
-    /// `snapTarget` stick to it.
-    static func hour(forFraction fraction: Double, count: Int, snapTarget: Int?, snapRadius: Double) -> Int {
+    /// Maps a position on the track (0...1) to the nearest hour.
+    static func hour(forFraction fraction: Double, count: Int) -> Int {
         let last = Double(max(count - 1, 0))
-        let raw = min(max(fraction, 0), 1) * last
-        if let snapTarget, abs(raw - Double(snapTarget)) <= snapRadius {
-            return snapTarget
-        }
-        return Int(raw.rounded())
+        return Int((min(max(fraction, 0), 1) * last).rounded())
     }
 
     private struct Track {
@@ -120,10 +108,6 @@ struct TimeSlider: View {
 
         func fraction(at x: CGFloat) -> Double {
             Double((x - thumbSize / 2) / usableWidth)
-        }
-
-        func hours(forDistance distance: CGFloat) -> Double {
-            Double(distance / usableWidth * lastIndex)
         }
     }
 }

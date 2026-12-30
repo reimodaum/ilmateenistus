@@ -132,7 +132,7 @@ struct ContentView: View {
                 TimeSlider(
                     hourIndex: $model.hourIndex,
                     count: config?.count ?? 1,
-                    snapTarget: model.currentHourIndex,
+                    currentHour: model.currentHourIndex,
                     dayStarts: model.dayStartIndices,
                     accessibilityValue: model.selectedDate.map(ForecastFormat.local) ?? "",
                     onDragStarted: model.stopPlayback
